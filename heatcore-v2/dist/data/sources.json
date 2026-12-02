@@ -1,0 +1,523 @@
+{
+  "title": "同济大学嘉定校区开放空间数据",
+  "bbox": [
+    121.2,
+    31.2788,
+    121.219,
+    31.2942
+  ],
+  "downloadedAt": "2026-11-18",
+  "osmSnapshot": "2026-11-17T21:24:30Z",
+  "source": "OpenStreetMap via Geofabrik Shanghai",
+  "sourceUrl": "https://download.geofabrik.de/asia/china/shanghai.html",
+  "sourceFileUrl": "https://download.geofabrik.de/asia/china/shanghai-261117.osm.pbf",
+  "sourceFileMd5": "d6636be7af0d0c44feaf6f961564727f",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://www.openstreetmap.org/copyright",
+  "attribution": "© OpenStreetMap contributors",
+  "counts": {
+    "road": 375,
+    "building": 150,
+    "sport": 10,
+    "water": 8,
+    "waterway": 18,
+    "campus": 1
+  },
+  "heightCoverage": {
+    "total": 150,
+    "explicitMetres": 5,
+    "estimated": 145
+  },
+  "notes": [
+    "建筑、道路、水系轮廓来自真实 OSM 数据；未添加虚构建筑。",
+    "高度优先使用 OSM height；缺失时以楼层 × 3.3 m 或建筑类型假设，estimated 字段逐栋标注。",
+    "模型是校园尺度示意白模，非测绘/BIM模型。",
+    "未使用 Google、百度、高德材质、建筑或管网数据。",
+    "能源模块、热汇节点和连接线路属于方案设计，不属于现状设施。"
+  ],
+  "landmarks": [
+    {
+      "name": "麦当劳",
+      "lon": 121.2180107,
+      "lat": 31.2901727,
+      "amenity": "fast_food",
+      "osm_id": "2717869303"
+    },
+    {
+      "name": "鲜德宝超市",
+      "lon": 121.2119209,
+      "lat": 31.2889576,
+      "amenity": "",
+      "osm_id": "2718016377"
+    },
+    {
+      "name": "罗森",
+      "lon": 121.2123915,
+      "lat": 31.2890786,
+      "amenity": "",
+      "osm_id": "2718016378"
+    },
+    {
+      "name": "中国农业银行",
+      "lon": 121.2127345,
+      "lat": 31.2889556,
+      "amenity": "atm",
+      "osm_id": "2718016399"
+    },
+    {
+      "name": "星巴克",
+      "lon": 121.2154838,
+      "lat": 31.2895725,
+      "amenity": "cafe",
+      "osm_id": "2718016431"
+    },
+    {
+      "name": "全家",
+      "lon": 121.2158479,
+      "lat": 31.2894172,
+      "amenity": "",
+      "osm_id": "2718016434"
+    },
+    {
+      "name": "呷哺呷哺",
+      "lon": 121.2167281,
+      "lat": 31.2898513,
+      "amenity": "restaurant",
+      "osm_id": "2719031570"
+    },
+    {
+      "name": "横店影视城",
+      "lon": 121.2169854,
+      "lat": 31.2899432,
+      "amenity": "cinema",
+      "osm_id": "2719031571"
+    },
+    {
+      "name": "KTV",
+      "lon": 121.2176287,
+      "lat": 31.2900306,
+      "amenity": "pub",
+      "osm_id": "2719031572"
+    },
+    {
+      "name": "FA",
+      "lon": 121.212472,
+      "lat": 31.28927,
+      "amenity": "restaurant",
+      "osm_id": "2924278551"
+    },
+    {
+      "name": "横店影视城",
+      "lon": 121.2177805,
+      "lat": 31.2900977,
+      "amenity": "cinema",
+      "osm_id": "2936743995"
+    },
+    {
+      "name": "肯德基",
+      "lon": 121.2089479,
+      "lat": 31.2879912,
+      "amenity": "fast_food",
+      "osm_id": "13335815436"
+    },
+    {
+      "name": "塔可星 Taco Star",
+      "lon": 121.2167085,
+      "lat": 31.289624,
+      "amenity": "restaurant",
+      "osm_id": "13356982084"
+    },
+    {
+      "name": "全家",
+      "lon": 121.2121871,
+      "lat": 31.2892019,
+      "amenity": "",
+      "osm_id": "13356992301"
+    },
+    {
+      "name": "同济大学-计算机科学与技术学院",
+      "lon": 121.2094312,
+      "lat": 31.2839748,
+      "amenity": "college",
+      "osm_id": "13356992302"
+    },
+    {
+      "name": "蜜雪冰城",
+      "lon": 121.2120202,
+      "lat": 31.2889412,
+      "amenity": "cafe",
+      "osm_id": "13356992605"
+    },
+    {
+      "name": "瑞幸咖啡",
+      "lon": 121.2120483,
+      "lat": 31.2889251,
+      "amenity": "cafe",
+      "osm_id": "13356992606"
+    },
+    {
+      "name": "同济大学中德工程学院",
+      "lon": 121.2094195,
+      "lat": 31.2838918,
+      "amenity": "college",
+      "osm_id": "13356992608"
+    },
+    {
+      "name": "老乡鸡",
+      "lon": 121.2171184,
+      "lat": 31.2899002,
+      "amenity": "restaurant",
+      "osm_id": "13357064040"
+    },
+    {
+      "name": "国大药房",
+      "lon": 121.2157726,
+      "lat": 31.2897322,
+      "amenity": "pharmacy",
+      "osm_id": "13357064041"
+    },
+    {
+      "name": "农夫果园",
+      "lon": 121.2157081,
+      "lat": 31.2894246,
+      "amenity": "",
+      "osm_id": "13357064042"
+    },
+    {
+      "name": "悸动",
+      "lon": 121.2135208,
+      "lat": 31.2889826,
+      "amenity": "cafe",
+      "osm_id": "13357064043"
+    },
+    {
+      "name": "一鸣真鲜奶吧",
+      "lon": 121.2082161,
+      "lat": 31.2895232,
+      "amenity": "",
+      "osm_id": "13357076711"
+    },
+    {
+      "name": "好想来",
+      "lon": 121.21276,
+      "lat": 31.2889391,
+      "amenity": "",
+      "osm_id": "13357076712"
+    },
+    {
+      "name": "水果店",
+      "lon": 121.2128637,
+      "lat": 31.2888927,
+      "amenity": "",
+      "osm_id": "13357076713"
+    },
+    {
+      "name": "天然果汁吧",
+      "lon": 121.213304,
+      "lat": 31.2890741,
+      "amenity": "fast_food",
+      "osm_id": "13357076714"
+    },
+    {
+      "name": "库迪咖啡",
+      "lon": 121.2124809,
+      "lat": 31.2887022,
+      "amenity": "cafe",
+      "osm_id": "13357076715"
+    },
+    {
+      "name": "茉沏 More Cheers",
+      "lon": 121.2123994,
+      "lat": 31.2887363,
+      "amenity": "cafe",
+      "osm_id": "13357076716"
+    },
+    {
+      "name": "喜茶",
+      "lon": 121.2074659,
+      "lat": 31.2827414,
+      "amenity": "cafe",
+      "osm_id": "13357076717"
+    },
+    {
+      "name": "必胜客",
+      "lon": 121.2062362,
+      "lat": 31.2804895,
+      "amenity": "restaurant",
+      "osm_id": "13357076718"
+    },
+    {
+      "name": "1点点",
+      "lon": 121.2062582,
+      "lat": 31.2806063,
+      "amenity": "cafe",
+      "osm_id": "13357076719"
+    },
+    {
+      "name": "汉堡王",
+      "lon": 121.2062555,
+      "lat": 31.2807417,
+      "amenity": "fast_food",
+      "osm_id": "13357076720"
+    },
+    {
+      "name": "茶百道",
+      "lon": 121.2063503,
+      "lat": 31.2813847,
+      "amenity": "cafe",
+      "osm_id": "13357076721"
+    },
+    {
+      "name": "星巴克",
+      "lon": 121.2065457,
+      "lat": 31.2822759,
+      "amenity": "cafe",
+      "osm_id": "13357076722"
+    },
+    {
+      "name": "中国工商银行",
+      "lon": 121.206498,
+      "lat": 31.282128,
+      "amenity": "bank",
+      "osm_id": "13357076723"
+    },
+    {
+      "name": "格林豪泰",
+      "lon": 121.2073821,
+      "lat": 31.2821337,
+      "amenity": "",
+      "osm_id": "13357076724"
+    },
+    {
+      "name": "中国邮政同济大学主题邮局",
+      "lon": 121.2124535,
+      "lat": 31.2890942,
+      "amenity": "post_office",
+      "osm_id": "13357076727"
+    },
+    {
+      "name": "同济大学艺术与传媒学院",
+      "lon": 121.2050356,
+      "lat": 31.2874868,
+      "amenity": "college",
+      "osm_id": "13357107081"
+    },
+    {
+      "name": "同济大学电子与信息工程学院",
+      "lon": 121.2079414,
+      "lat": 31.2895628,
+      "amenity": "college",
+      "osm_id": "13357107082"
+    },
+    {
+      "name": "同济大学材料科学与工程学院",
+      "lon": 121.2067121,
+      "lat": 31.2897623,
+      "amenity": "college",
+      "osm_id": "13357107083"
+    },
+    {
+      "name": "同济大学交通学院",
+      "lon": 121.2089539,
+      "lat": 31.2903976,
+      "amenity": "college",
+      "osm_id": "13357107084"
+    },
+    {
+      "name": "同济大学机械与能源工程学院",
+      "lon": 121.2075728,
+      "lat": 31.2906606,
+      "amenity": "college",
+      "osm_id": "13357107085"
+    },
+    {
+      "name": "同济大学汽车学院",
+      "lon": 121.2062522,
+      "lat": 31.2908624,
+      "amenity": "college",
+      "osm_id": "13357107086"
+    },
+    {
+      "name": "吉祥馄饨",
+      "lon": 121.2122394,
+      "lat": 31.2890712,
+      "amenity": "restaurant",
+      "osm_id": "13363966247"
+    },
+    {
+      "name": "梦飨餐厅",
+      "lon": 121.2122695,
+      "lat": 31.2890399,
+      "amenity": "restaurant",
+      "osm_id": "13363966248"
+    },
+    {
+      "name": "面霸",
+      "lon": 121.2125424,
+      "lat": 31.2892325,
+      "amenity": "restaurant",
+      "osm_id": "13363966250"
+    },
+    {
+      "name": "哆吉客汉堡",
+      "lon": 121.2125705,
+      "lat": 31.2889487,
+      "amenity": "fast_food",
+      "osm_id": "13363966251"
+    },
+    {
+      "name": "云印社",
+      "lon": 121.2127237,
+      "lat": 31.2889526,
+      "amenity": "",
+      "osm_id": "13363966252"
+    },
+    {
+      "name": "乐惠",
+      "lon": 121.2132295,
+      "lat": 31.2889946,
+      "amenity": "restaurant",
+      "osm_id": "13363966253"
+    },
+    {
+      "name": "热火功夫麻辣烫",
+      "lon": 121.2134749,
+      "lat": 31.2890051,
+      "amenity": "restaurant",
+      "osm_id": "13363966254"
+    },
+    {
+      "name": "森发水果店",
+      "lon": 121.2134193,
+      "lat": 31.2890263,
+      "amenity": "",
+      "osm_id": "13363966255"
+    },
+    {
+      "name": "疯狂小丸子",
+      "lon": 121.2135987,
+      "lat": 31.2889385,
+      "amenity": "restaurant",
+      "osm_id": "13363966256"
+    },
+    {
+      "name": "祥客基鲍汁肥牛鸡公煲",
+      "lon": 121.2135795,
+      "lat": 31.2891708,
+      "amenity": "restaurant",
+      "osm_id": "13363966257"
+    },
+    {
+      "name": "全牛道",
+      "lon": 121.2155537,
+      "lat": 31.2896012,
+      "amenity": "restaurant",
+      "osm_id": "13363966269"
+    },
+    {
+      "name": "湘楚鱼粉",
+      "lon": 121.2156882,
+      "lat": 31.2896125,
+      "amenity": "restaurant",
+      "osm_id": "13363966270"
+    },
+    {
+      "name": "上海农商银行",
+      "lon": 121.2066161,
+      "lat": 31.2824265,
+      "amenity": "bank",
+      "osm_id": "13383724645"
+    },
+    {
+      "name": "全家",
+      "lon": 121.206479,
+      "lat": 31.281947,
+      "amenity": "",
+      "osm_id": "13383724646"
+    },
+    {
+      "name": "云锦龙凤楼",
+      "lon": 121.2063746,
+      "lat": 31.2817028,
+      "amenity": "restaurant",
+      "osm_id": "13383724647"
+    },
+    {
+      "name": "一嗨租车",
+      "lon": 121.2061745,
+      "lat": 31.2803593,
+      "amenity": "car_rental",
+      "osm_id": "13383724648"
+    },
+    {
+      "name": "杨国福麻辣烫",
+      "lon": 121.2062469,
+      "lat": 31.2805636,
+      "amenity": "restaurant",
+      "osm_id": "13383724649"
+    },
+    {
+      "name": "小杨生煎",
+      "lon": 121.2062943,
+      "lat": 31.2808617,
+      "amenity": "restaurant",
+      "osm_id": "13383724650"
+    },
+    {
+      "name": "嘉实多护车保养站",
+      "lon": 121.2075459,
+      "lat": 31.2828307,
+      "amenity": "",
+      "osm_id": "13383724651"
+    },
+    {
+      "name": "西北匠青海牛肉面",
+      "lon": 121.2074078,
+      "lat": 31.2826533,
+      "amenity": "restaurant",
+      "osm_id": "13383724652"
+    },
+    {
+      "name": "新疆阿里拌面",
+      "lon": 121.2073785,
+      "lat": 31.2825141,
+      "amenity": "restaurant",
+      "osm_id": "13383724653"
+    },
+    {
+      "name": "7天优品酒店",
+      "lon": 121.207334,
+      "lat": 31.2817883,
+      "amenity": "",
+      "osm_id": "13383724654"
+    },
+    {
+      "name": "淮南牛肉汤",
+      "lon": 121.2073019,
+      "lat": 31.2817061,
+      "amenity": "restaurant",
+      "osm_id": "13383724655"
+    },
+    {
+      "name": "萨莉亚",
+      "lon": 121.217687,
+      "lat": 31.2900073,
+      "amenity": "restaurant",
+      "osm_id": "13644690178"
+    },
+    {
+      "name": "呼伦小筑涮羊肉",
+      "lon": 121.2071744,
+      "lat": 31.2809827,
+      "amenity": "restaurant",
+      "osm_id": "13948537557"
+    },
+    {
+      "name": "LUMINARY COFFEE",
+      "lon": 121.2123782,
+      "lat": 31.2852097,
+      "amenity": "cafe",
+      "osm_id": "14203097834"
+    }
+  ]
+}

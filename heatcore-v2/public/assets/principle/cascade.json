@@ -1,0 +1,418 @@
+{
+ "generatedBy": "scripts/build_principle_numbers.mjs · src/cascade.js（campusPlan）",
+ "scope": "全校：三座能源站 + 环网；用户来自 Blender 总装导出的 site-layout.json",
+ "assumptions": {
+  "itKW": 700,
+  "loadFactor": 0.75,
+  "recovery": 0.9,
+  "supplyC": 45,
+  "returnC": 25,
+  "dorms": 26,
+  "canteens": 3,
+  "sports": 1,
+  "teaching": 28,
+  "buildings": 58,
+  "persons": 21168,
+  "litresPerPersonDay": 40,
+  "mealsPerDay": 3000,
+  "teachingGFA": 722800,
+  "spaceArea": 727300,
+  "poolArea": 1250,
+  "greenhouseArea": 72,
+  "coldWaterC": {
+   "winter": 8,
+   "shoulder": 15,
+   "summer": 22
+  },
+  "vacationOccupancy": 0.15,
+  "storageM3": 300,
+  "storageKWh": 6978,
+  "dormRoadM": 260,
+  "mainLengthM": 8569
+ },
+ "recoveredKW": 473,
+ "scenarios": [
+  {
+   "id": "winterTerm",
+   "label": "冬季学期",
+   "recovered": 11340,
+   "used": 9901,
+   "loss": 1439,
+   "rejected": 0,
+   "deficit": 146424,
+   "utilization": 87.3,
+   "returnC": 25,
+   "demand": {
+    "dhw": 29414,
+    "space": 126744,
+    "greenhouse": 167
+   },
+   "stages": [
+    {
+     "id": "dhwHigh",
+     "name": "热水预热·高温段",
+     "inC": 45,
+     "outC": 33,
+     "used": 5975,
+     "demand": 29414
+    },
+    {
+     "id": "space",
+     "name": "采暖 · 泳池 · 公共区",
+     "inC": 33,
+     "outC": 28,
+     "used": 2416,
+     "demand": 126744
+    },
+    {
+     "id": "greenhouse",
+     "name": "教学温室",
+     "inC": 28,
+     "outC": 27.7,
+     "used": 167,
+     "demand": 167
+    },
+    {
+     "id": "dhwLow",
+     "name": "热水预热·低温段",
+     "inC": 27.7,
+     "outC": 25,
+     "used": 1344,
+     "demand": 23440
+    }
+   ]
+  },
+  {
+   "id": "winterVacation",
+   "label": "寒假",
+   "recovered": 11340,
+   "used": 8532,
+   "loss": 1277,
+   "rejected": 1531,
+   "deficit": 35127,
+   "utilization": 75.2,
+   "returnC": 25,
+   "demand": {
+    "dhw": 5119,
+    "space": 38373,
+    "greenhouse": 167
+   },
+   "stages": [
+    {
+     "id": "dhwHigh",
+     "name": "热水预热·高温段",
+     "inC": 45,
+     "outC": 34.7,
+     "used": 5119,
+     "demand": 5119
+    },
+    {
+     "id": "space",
+     "name": "采暖 · 泳池 · 公共区",
+     "inC": 34.7,
+     "outC": 28,
+     "used": 3246,
+     "demand": 38373
+    },
+    {
+     "id": "greenhouse",
+     "name": "教学温室",
+     "inC": 28,
+     "outC": 27.7,
+     "used": 167,
+     "demand": 167
+    },
+    {
+     "id": "dhwLow",
+     "name": "热水预热·低温段",
+     "inC": 27.7,
+     "outC": 27.7,
+     "used": 0,
+     "demand": 0
+    }
+   ]
+  },
+  {
+   "id": "shoulderTerm",
+   "label": "春秋学期",
+   "recovered": 11340,
+   "used": 9886,
+   "loss": 1454,
+   "rejected": 0,
+   "deficit": 31412,
+   "utilization": 87.2,
+   "returnC": 25,
+   "demand": {
+    "dhw": 21788,
+    "space": 19488,
+    "greenhouse": 22
+   },
+   "stages": [
+    {
+     "id": "dhwHigh",
+     "name": "热水预热·高温段",
+     "inC": 45,
+     "outC": 33,
+     "used": 5975,
+     "demand": 21788
+    },
+    {
+     "id": "space",
+     "name": "采暖 · 泳池 · 公共区",
+     "inC": 33,
+     "outC": 28,
+     "used": 2416,
+     "demand": 19488
+    },
+    {
+     "id": "greenhouse",
+     "name": "教学温室",
+     "inC": 28,
+     "outC": 28,
+     "used": 22,
+     "demand": 22
+    },
+    {
+     "id": "dhwLow",
+     "name": "热水预热·低温段",
+     "inC": 28,
+     "outC": 25,
+     "used": 1474,
+     "demand": 15814
+    }
+   ]
+  },
+  {
+   "id": "summerTerm",
+   "label": "夏季学期",
+   "recovered": 11340,
+   "used": 9935,
+   "loss": 1405,
+   "rejected": 0,
+   "deficit": 4978,
+   "utilization": 87.6,
+   "returnC": 25,
+   "demand": {
+    "dhw": 14163,
+    "space": 750,
+    "greenhouse": 0
+   },
+   "stages": [
+    {
+     "id": "dhwHigh",
+     "name": "热水预热·高温段",
+     "inC": 45,
+     "outC": 33,
+     "used": 5975,
+     "demand": 14163
+    },
+    {
+     "id": "space",
+     "name": "采暖 · 泳池 · 公共区",
+     "inC": 33,
+     "outC": 31.4,
+     "used": 750,
+     "demand": 750
+    },
+    {
+     "id": "greenhouse",
+     "name": "教学温室",
+     "inC": 31.4,
+     "outC": 31.4,
+     "used": 0,
+     "demand": 0
+    },
+    {
+     "id": "dhwLow",
+     "name": "热水预热·低温段",
+     "inC": 31.4,
+     "outC": 25,
+     "used": 3210,
+     "demand": 8188
+    }
+   ]
+  },
+  {
+   "id": "summerVacation",
+   "label": "暑假",
+   "recovered": 11340,
+   "used": 2840,
+   "loss": 407,
+   "rejected": 8093,
+   "deficit": 0,
+   "utilization": 25,
+   "returnC": 25,
+   "demand": {
+    "dhw": 2465,
+    "space": 375,
+    "greenhouse": 0
+   },
+   "stages": [
+    {
+     "id": "dhwHigh",
+     "name": "热水预热·高温段",
+     "inC": 45,
+     "outC": 40,
+     "used": 2465,
+     "demand": 2465
+    },
+    {
+     "id": "space",
+     "name": "采暖 · 泳池 · 公共区",
+     "inC": 40,
+     "outC": 39.3,
+     "used": 375,
+     "demand": 375
+    },
+    {
+     "id": "greenhouse",
+     "name": "教学温室",
+     "inC": 39.3,
+     "outC": 39.3,
+     "used": 0,
+     "demand": 0
+    },
+    {
+     "id": "dhwLow",
+     "name": "热水预热·低温段",
+     "inC": 39.3,
+     "outC": 39.3,
+     "used": 0,
+     "demand": 0
+    }
+   ]
+  }
+ ],
+ "annual": {
+  "recoveredMWh": 4139,
+  "usedMWh": 3147,
+  "lossMWh": 459,
+  "rejectedMWh": 533,
+  "deficitMWh": 14439,
+  "utilization": 76,
+  "byStageMWh": {
+   "dhwHigh": 1939,
+   "space": 691,
+   "greenhouse": 18,
+   "dhwLow": 499
+  }
+ },
+ "system": {
+  "itKW": 700,
+  "existingKW": 300,
+  "hygonKW": 500,
+  "holes": 198,
+  "assumptions": {
+   "existingKW": 300,
+   "existingRecovery": 0.8,
+   "hpCOP": 4,
+   "hygonKW": 500,
+   "btes": {
+    "boreholeDepthM": 100,
+    "wPerM": 40,
+    "chargeEff": 0.9,
+    "recoveryEff": 0.55
+   }
+  },
+  "base": {
+   "demandMWh": 17586,
+   "newUsedMWh": 3147,
+   "existingUsedMWh": 2162,
+   "btesChargeMWh": 433,
+   "btesOutMWh": 238,
+   "rejectedMWh": 52,
+   "hpGridMWh": 540,
+   "chargeKW": 792,
+   "coverage": {
+    "newOnly": 17.9,
+    "withExisting": 30.2,
+    "withBtes": 31.5
+   },
+   "utilization": {
+    "newOnly": 76,
+    "withBtes": 81.8
+   }
+  },
+  "hygon": {
+   "demandMWh": 17586,
+   "newUsedMWh": 3147,
+   "existingUsedMWh": 5233,
+   "btesChargeMWh": 433,
+   "btesOutMWh": 238,
+   "rejectedMWh": 52,
+   "hpGridMWh": 1308,
+   "chargeKW": 792,
+   "coverage": {
+    "newOnly": 17.9,
+    "withExisting": 47.7,
+    "withBtes": 49
+   },
+   "utilization": {
+    "newOnly": 76,
+    "withBtes": 81.8
+   }
+  },
+  "pumps": 3
+ },
+ "benefits": {
+  "assumptions": {
+   "baselinePue": 1.35,
+   "heatCop": 3,
+   "price": 0.73,
+   "auxFraction": 0.05
+  },
+  "itMWh": 4599,
+  "moduleMWh": 4829,
+  "auxMWh": 229.9,
+  "legacyComputeMWh": 6208.7,
+  "legacyCoolingMWh": 1609.7,
+  "heatMWh": 3147.4,
+  "legacyHeatMWh": 1049.1,
+  "legacyTotalMWh": 7257.8,
+  "moduleTotalMWh": 4829,
+  "coolingSaveMWh": 1379.7,
+  "newSaveMWh": 2428.8,
+  "newSavePct": 33.5,
+  "newSaveWan": 177.3,
+  "existingSaveMWh": 180.7,
+  "btesSaveMWh": 79.3,
+  "totalSaveMWh": 2688.8,
+  "totalSaveWan": 196.3
+ },
+ "campus": {
+  "itKW": 700,
+  "itMW": 0.7,
+  "buildings": 58,
+  "stations": [
+   {
+    "id": "A",
+    "itKW": 350,
+    "buildings": 23
+   },
+   {
+    "id": "B",
+    "itKW": 200,
+    "buildings": 19
+   },
+   {
+    "id": "C",
+    "itKW": 150,
+    "buildings": 16
+   }
+  ],
+  "annual": {
+   "recoveredMWh": 4139,
+   "usedMWh": 3147,
+   "lossMWh": 459,
+   "rejectedMWh": 533,
+   "deficitMWh": 14439,
+   "utilization": 76,
+   "byStageMWh": {
+    "dhwHigh": 1939,
+    "space": 691,
+    "greenhouse": 18,
+    "dhwLow": 499
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+00:00.334  blend            | Read blend: "/tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hb/blender/models/principle_site.blend"
+/tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hb/blender/hero_campus.py:57: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = scene.world or bpy.data.worlds.new('w'); scene.world = world; world.use_nodes = True
+06:18.653  render           | Saved: '/tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hero/out/hero-campus.png'
+spots {'01': {'x': 47.2, 'y': 89.7}, '02': {'x': 42.0, 'y': 59.1}, '03': {'x': 65.3, 'y': 40.2}, '04': {'x': 52.2, 'y': 12.2}, '05': {'x': 26.4, 'y': 30.0}, '06': {'x': 73.8, 'y': 47.4}, '07': {'x': 46.2, 'y': 76.1}}
+hero -> /tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hero/out/hero-campus.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

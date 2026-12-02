@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>工博热芯 · 同济嘉定校区能源场景实验室</title>
+    <meta name="description" content="把 GPU 算力的余热，送进温室、热水与低温采暖。同济大学嘉定校区能源情景沙盘。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8662b'/%3E%3Cpath fill='%23fff' d='M16 6 26 11.5v9L16 26 6 20.5v-9zm0 4.5-6 3.3v4.4l6 3.3 6-3.3v-4.4z'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/home.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="工博热芯 首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">工博热芯<small>HEAT CORE</small></span>
+        </a>
+        <nav class="nav" id="nav" aria-label="主导航">
+          <a href="#top" class="active" aria-current="page">首页</a>
+          <a href="#principle">原理</a>
+          <a href="#infra">基础设施</a>
+          <a href="#scenes">场景</a>
+          <a href="#benefits">收益对照</a>
+          <a href="#sources">数据来源</a>
+        </nav>
+        <div class="topbar-actions">
+          <a class="btn btn-primary" href="/index.html">进入沙盘</a>
+          <button class="icon-btn menu-btn" id="menu" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero hero3d" id="top" aria-labelledby="hero-title">
+        <div class="scene" id="scene" aria-label="嘉定校区实时 3D 模型：拖动旋转，滚轮缩放，右键平移，点击建筑查看介绍">
+          <img class="scene-fallback" id="scene-fallback" src="/assets/hero-campus.png" alt="嘉定校区白膜模型与余热管网（静态图）" hidden />
+          <div class="scene-loading" id="scene-loading"><span><i id="scene-bar"></i></span><small>载入嘉定校区模型…</small></div>
+          <div class="scene-labels" id="scene-labels" hidden>
+            <button type="button" data-step="01" style="--c:var(--elec)" aria-label="01 配电接入">1</button>
+            <button type="button" data-step="02" style="--c:var(--violet)" aria-label="02 算力舱">2</button>
+            <button type="button" data-step="03" style="--c:var(--amber)" aria-label="03 换热、蓄热、提温">3</button>
+            <button type="button" data-step="04" style="--c:var(--heat)" aria-label="04 宿舍热水预热">4</button>
+            <button type="button" data-step="05" style="--c:var(--peach)" aria-label="05 食堂公共区地暖">5</button>
+            <button type="button" data-step="06" style="--c:var(--green)" aria-label="06 教学温室">6</button>
+            <button type="button" data-step="07" style="--c:var(--sky)" aria-label="07 干冷器兜底">7</button>
+            <span class="station-tag" data-station="A">工博A</span>
+            <span class="station-tag" data-station="B">工博B</span>
+            <span class="station-tag" data-station="C">工博C</span>
+            <span class="station-tag access" data-station="D">工博D · 接入</span>
+            <span class="station-tag access" data-station="E">工博E · 接入</span>
+          </div>
+          <div class="scene-tip" id="scene-tip" hidden></div>
+        </div>
+
+        <h1 id="hero-title" class="sr-only">工博热芯：算力的热，留在校园里</h1>
+
+        <div class="hero-tools">
+          <ol class="chips-legend" id="chips-legend" aria-label="区块">
+            <li><button type="button" data-step="01" style="--c:var(--elec)">配电</button></li>
+            <li><button type="button" data-step="02" style="--c:var(--violet)">算力舱</button></li>
+            <li><button type="button" data-step="03" style="--c:var(--amber)">换热蓄热</button></li>
+            <li><button type="button" data-step="04" style="--c:var(--heat)">热水预热</button></li>
+            <li><button type="button" data-step="05" style="--c:var(--peach)">公共区地暖</button></li>
+            <li><button type="button" data-step="06" style="--c:var(--green)">温室</button></li>
+            <li><button type="button" data-step="07" style="--c:var(--sky)">干冷器</button></li>
+          </ol>
+          <div class="tool-btns">
+            <button type="button" class="tool heat-toggle" id="heat-toggle" aria-pressed="false"><span></span>余热</button>
+            <button type="button" class="tool" id="view-home">能源站</button>
+            <button type="button" class="tool" id="view-campus">全校</button>
+          </div>
+        </div>
+
+        <aside class="block-panel" id="block-panel" aria-live="polite" hidden>
+          <button class="panel-close" type="button" id="panel-close" aria-label="关闭介绍">×</button>
+          <div class="panel-body" id="panel-body"></div>
+        </aside>
+        <p class="stage-hint scene-hint" id="stage-hint"><span></span>拖动旋转 · 滚轮缩放 · 点击建筑</p>
+      </section>
+
+      <section class="principle" id="principle" aria-labelledby="principle-title">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span>原理 · 嘉定校区 · 三站 + 工博环线</p>
+          <h2 id="principle-title">热量按温度，一级一级用下去</h2>
+          <p class="lead">按全校用热负荷聚出三个中心——生活区、南区、学院区——各建一座液冷算力站（工博A / B / C），用一条沿道路的“工博环线”串起来。每座站把环线水温补到 45℃，沿线 <b data-num="assumptions.buildings">57</b> 栋楼按温度从高到低取热：先宿舍和食堂的热水，再教学楼采暖、泳池和公共区，最后温室；夏天学院区用不完的热顺着环线送到宿舍区，实在用不完才由干冷器排掉。</p>
+        </header>
+        <div class="principle-grid">
+          <figure class="plan-wrap">
+            <div class="plan-box" id="plan"><p class="plan-missing">平面图加载中…</p></div>
+            <figcaption>
+              <ul class="legend" aria-label="图例">
+                <li><i class="k trunk"></i>工博环线主干</li><li><i class="k heat"></i>供水 ~45℃</li>
+                <li><i class="k ret"></i>回水（低温用户接这里）</li>
+                <li><i class="k user"></i>宿舍 / 食堂</li><li><i class="k user teach"></i>教学楼</li><li><i class="k user sport"></i>体育中心</li>
+                <li><i class="k block"></i>能源站设备（夸张示意）</li>
+              </ul>
+              <p>底图为 OSM 建筑与道路（© OpenStreetMap contributors）。三站位置按用热负荷中心选在最近的空地，环线与支线沿道路用最短路径自动布线，是示意路由，待现场核实；设备在 3D 模型里做了放大。</p>
+            </figcaption>
+          </figure>
+          <ol class="steps" id="steps">
+            <li data-step="01" tabindex="0"><b class="num">01</b><div><h3>配电接入</h3><p class="where">每站两台箱变 · 位置示意</p><p>校园电网经箱变接入三座能源站。电源点、容量和路由需要与学校后勤核实。</p><p class="chips"><span>IT 约 <b data-num="assumptions.itKW">400</b> kW（情景）</span></p></div></li>
+            <li data-step="02" tabindex="0"><b class="num">02</b><div><h3>算力舱</h3><p class="where">工博A 350 kW · 工博B 200 kW · 工博C 150 kW（情景）</p><p>每站两个 40 尺温水液冷舱，冷板出水约 45℃。总规模按夏季学期基础用热定，保证全年余热大多有去处；需要选支持冷板液冷的机型。</p><p class="chips"><span>平均回收约 <b data-num="recoveredKW">270</b> kW</span><span>负载 75% · 回收率 90%（假设）</span></p></div></li>
+            <li data-step="03" tabindex="0"><b class="num">03</b><div><h3>换热 · 蓄热 · 提温</h3><p class="where">三座站内 · 工博环线</p><p>换热站把芯片回路的热交给环线；每站约 100 m³ 闭式蓄热罐错开用热高峰；热泵机房把一部分热水提温到 60℃ 以上。环线把三站串起来，在站与站之间调配季节差。</p><p class="chips"><span>蓄热约 <b data-num="assumptions.storageKWh">2326</b> kWh</span><span>约 1/3 天的回收量</span></p></div></li>
+            <li data-step="04" tabindex="0"><b class="num">04</b><div><h3>热水预热 · 宿舍、食堂、体育中心</h3><p class="where"><span data-num="assumptions.dorms">26</span> 栋宿舍 + <span data-num="assumptions.canteens">3</span> 个食堂 + 体育中心淋浴</p><p>每栋楼外墙一台换热机组，即热式预热自来水，饮用水侧不储存温水。分两段：高温段接 45℃ 供水，低温段接回水末端。</p><p class="chips"><span>约 <b data-num="assumptions.persons">15217</b> 人（按 12 m²/人估算）</span><span>全年供热 <b data-num="annual.dhw">1587</b> MWh</span></p></div></li>
+            <li data-step="05" tabindex="0"><b class="num">05</b><div><h3>教学楼采暖 · 泳池 · 公共区</h3><p class="where"><span data-num="assumptions.teaching">27</span> 栋教学楼和图书馆 · 体育中心泳池 · 食堂公共区 · 接回水管</p><p>热水用过的约 33℃ 回水，正好够低温采暖、风机盘管和泳池恒温。采暖只在冬季，泳池全年都要。</p><p class="chips"><span>约 <b data-num="assumptions.spaceArea">678062</b> m²（OSM 估算）</span><span>全年 <b data-num="annual.byStageMWh.space">202</b> MWh</span></p></div></li>
+            <li data-step="06" tabindex="0"><b class="num">06</b><div><h3>教学温室</h3><p class="where">工博A 北侧 · 接回水管</p><p>温室只要 20℃ 以上的水，排在低温的一级。</p><p class="chips"><span><b data-num="assumptions.greenhouseArea">72</b> m²</span><span>全年 <b data-num="annual.byStageMWh.greenhouse">18</b> MWh</span></p></div></li>
+            <li data-step="07" tabindex="0"><b class="num">07</b><div><h3>干冷器兜底</h3><p class="where">每站三台 · 按满负荷选型</p><p>学期里热量几乎都能用掉；暑假宿舍空了，大部分热要靠干冷器排掉，保证芯片一直有散热出路。这部分不算收益。</p><p class="chips"><span>暑假散排 <b data-num="scen.summerVacation.rejected">4783</b> kWh/日</span><span>全年散排 <b data-num="annual.rejectedMWh">362</b> MWh</span></p></div></li>
+          </ol>
+        </div>
+
+        <div class="cascade" aria-label="冬季学期的温度梯级">
+          <div class="cascade-head"><span class="dispatch-title">冬季学期 · 一天的温度梯级</span><span class="cascade-note">供水 45℃，每一级把水温再降一点</span></div>
+          <div class="cascade-bar" id="cascade-bar"></div>
+        </div>
+
+        <div class="seasons">
+          <table id="season-table">
+            <caption>不同工况下的日热量平衡（kWh/日，情景测算）</caption>
+            <thead><tr><th scope="col">工况</th><th scope="col">回收</th><th scope="col">用掉</th><th scope="col">利用率</th><th scope="col">管损</th><th scope="col">散排</th><th scope="col">缺口<small>既有热源补</small></th></tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <p class="assume" id="assume">测算假设：三站合计 <b data-num="assumptions.itKW">700</b> kW IT（按夏季学期基础用热的 80% 定规模）、平均负载 75%、回收率 90%；宿舍人均 12 m²、每人每天 40 L；三个食堂各 3000 份/天；泳池 1250 m²；教学楼按 1.2 W/m²K、每天 10 小时采暖；寒暑假在校率 15%；按全校汇总、假设环线可在站间调配。都需要后勤数据校准，不是实测，也不等于收益。数字由 src/cascade.js（campusPlan）生成。</p>
+      </section>
+
+      <section class="infra" id="infra" aria-labelledby="infra-title">
+        <div class="infra-head">
+          <p class="eyebrow"><span class="dot"></span>基础设施全景</p>
+          <h2 id="infra-title">不只是三座站，是一整套校园能源基础设施。</h2>
+          <p class="lead">从电进来、算力发热、热进管网、存进地下，到楼里用掉、全网调度，六层设施一起搭。点 3D 模型里的设施或标签可以看细节。</p>
+        </div>
+        <div class="infra-grid">
+          <article class="layer" style="--c: var(--elec)"><span class="no">电</span><h3>配电 · 储能 · 光伏</h3>
+            <ul><li><span class="t">10 kV 开闭所（工博A 南侧，新建）</span><i>已建模</i></li><li><span class="t">各站箱变、直埋电缆</span><i>已建模</i></li><li><span class="t">储能舱 ×3：削峰填谷、断电保冷却泵</span><i>已建模</i></li><li><span class="t">热泵房 / 管理中心屋面、B·C 车棚光伏</span><i>已建模</i></li></ul></article>
+          <article class="layer" style="--c: var(--violet)"><span class="no">算</span><h3>算力热源</h3>
+            <ul><li><span class="t">工博A / B / C 新建液冷舱，合计 <b data-num="system.itKW">700</b> kW</span><i>已建模</i></li><li><span class="t">工博D 济事楼、工博E 智信馆：既有机房余热 + 热泵接入</span><i class="cand">候选 · 待核实</i></li><li><span class="t">海光千卡工科智算集群（约 <b data-num="system.hygonKW">500</b> kW）</span><i class="cand">情景 · 位置未公开</i></li></ul></article>
+          <article class="layer" style="--c: var(--heat)"><span class="no">储</span><h3>日调节 + 跨季节储热</h3>
+            <ul><li><span class="t">每站闭式蓄热罐：错开早晚用热高峰</span><i>已建模</i></li><li><span class="t">主运动场草坪下 <b data-num="system.holes">198</b> 孔 × 100 m 钻孔群：夏存冬取</span><i>已建模</i></li><li><span class="t">夏存 <b data-num="system.base.btesChargeMWh">433</b> MWh · 冬取 <b data-num="system.base.btesOutMWh">238</b> MWh</span><i class="cand">情景估算</i></li></ul></article>
+          <article class="layer" style="--c: var(--peach)"><span class="no">网</span><h3>热网</h3>
+            <ul><li><span class="t">工博环线 + 支线，全部直埋，地面只有井盖</span><i>已建模</i></li><li><span class="t">中继泵站 ×<b data-num="system.pumps">3</b>（每段环线中点）</span><i>已建模</i></li><li><span class="t">定压补水 + 软化水处理（工博A 南侧）</span><i>已建模</i></li><li><span class="t">冬季尖峰接学校既有热源</span><i class="cand">位置待核实</i></li></ul></article>
+          <article class="layer" style="--c: var(--green)"><span class="no">用</span><h3>用户端</h3>
+            <ul><li><span class="t"><b data-num="assumptions.buildings">58</b> 栋楼各一台换热小室（含热量表）</span><i>已建模</i></li><li><span class="t">宿舍 / 食堂热水、教学楼与风洞中心采暖、泳池、温室</span><i>已建模</i></li></ul></article>
+          <article class="layer" style="--c: var(--ink)"><span class="no">管</span><h3>运维与调度</h3>
+            <ul><li><span class="t">能源管理中心：数字孪生，把算力任务和用热一起排</span><i>已建模</i></li><li><span class="t">光纤与热网同沟，60 m 一个手孔</span><i>已建模</i></li></ul></article>
+        </div>
+        <div class="infra-cover">
+          <h3>每加一层设施，校园全年用热能被覆盖多少</h3>
+          <div class="cover-rows">
+            <div class="cover-row"><span>新建三站</span><i style="--w: 17.9%" data-w="system.base.coverage.newOnly"></i><b><span data-num="system.base.coverage.newOnly" data-dec="0">18</span>%</b></div>
+            <div class="cover-row"><span>+ 既有算力接入（D、E）</span><i style="--w: 30.2%" data-w="system.base.coverage.withExisting"></i><b><span data-num="system.base.coverage.withExisting" data-dec="0">30</span>%</b></div>
+            <div class="cover-row"><span>+ 跨季节储热</span><i style="--w: 31.5%" data-w="system.base.coverage.withBtes"></i><b><span data-num="system.base.coverage.withBtes" data-dec="0">32</span>%</b></div>
+            <div class="cover-row hygon"><span>+ 海光集群（情景）</span><i style="--w: 49%" data-w="system.hygon.coverage.withBtes"></i><b><span data-num="system.hygon.coverage.withBtes" data-dec="0">49</span>%</b></div>
+          </div>
+          <p class="assume">新建算力的热，全年利用率从 <b data-num="system.base.utilization.newOnly" data-dec="0">76</b>% 提到 <b data-num="system.base.utilization.withBtes" data-dec="0">82</b>%（夏天的余热存进地下）。既有算力按 2 × 150 kW、热泵 COP 4，只在缺热时计入；储热按每米 40 W 充热、跨季回收 55%。全部是情景假设，待后勤、信息化办公室数据校准。数字由 src/cascade.js（campusSystem）生成。</p>
+        </div>
+      </section>
+
+      <section class="scenes" id="scenes" aria-labelledby="scenes-title">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span>场景 · 一年五种工况</p>
+          <h2 id="scenes-title">一年里，热都去了哪儿</h2>
+          <p class="lead">三座站每天回收的热差不多一样多，但学校用热跟着季节和学期变。切换下面的工况，看同样的热这一天分给了谁、排掉了多少。</p>
+        </header>
+        <div class="scene-tabs" id="scene-tabs" role="tablist" aria-label="工况"></div>
+        <div class="scene-flow" id="scene-flow" aria-live="polite">
+          <div class="flow-head"><b id="flow-rec">—</b><span>kWh/日 回收</span><em id="flow-util"></em></div>
+          <div class="flow-bar" id="flow-bar"></div>
+          <ul class="flow-legend" id="flow-legend"></ul>
+          <p class="flow-note" id="flow-note"></p>
+        </div>
+        <div class="scene-cards" id="scene-cards"></div>
+      </section>
+
+      <section class="benefits" id="benefits" aria-labelledby="benefits-title">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span>收益对照 · 只算运行用电</p>
+          <h2 id="benefits-title">同样的算力、同样的热，一年少用三分之一的电</h2>
+          <p class="lead">两边跑一样多的算力、给楼里送一样多的热。传统做法是风冷机房加空调散热，楼里的热另外用热泵烧；工博热芯用液冷舱，热直接进环线。</p>
+        </header>
+        <div class="bn-grid">
+          <div class="bn-compare">
+            <div class="bn-row">
+              <div class="bn-label"><b>传统做法</b><span>风冷机房 + 另外供热</span></div>
+              <div class="bn-bar" id="bn-legacy"></div>
+              <div class="bn-total"><b data-num="benefits.legacyTotalMWh">7,258</b><span>MWh/年</span></div>
+            </div>
+            <div class="bn-row">
+              <div class="bn-label"><b>工博热芯</b><span>液冷舱 + 余热供热</span></div>
+              <div class="bn-bar" id="bn-module"></div>
+              <div class="bn-total"><b data-num="benefits.moduleTotalMWh">4,829</b><span>MWh/年</span></div>
+            </div>
+            <ul class="bn-legend">
+              <li><i style="--c: var(--violet)"></i>算力用电（两边一样）</li>
+              <li><i style="--c: var(--sky)"></i>机房冷却 / 泵和干冷器</li>
+              <li><i style="--c: var(--peach)"></i>另外供热的用电</li>
+            </ul>
+          </div>
+          <div class="bn-save">
+            <p class="bn-k">新建三站，每年少用电</p>
+            <p class="big"><b data-num="benefits.newSaveMWh">2,429</b><span>MWh</span></p>
+            <p class="sub">约 <b data-num="benefits.newSavePct">34</b>% · 按 <span data-num="benefits.assumptions.price" data-dec="2">0.73</span> 元/kWh 约 <b data-num="benefits.newSaveWan">177</b> 万元/年</p>
+            <ul class="bn-parts">
+              <li><span>冷却省下</span><b><span data-num="benefits.coolingSaveMWh">1,380</span> MWh</b></li>
+              <li><span>供热省下</span><b><span data-num="benefits.legacyHeatMWh">1,049</span> MWh</b></li>
+              <li class="plus"><span>+ 既有算力接入（D、E）</span><b><span data-num="benefits.existingSaveMWh">181</span> MWh</b></li>
+              <li class="plus"><span>+ 跨季节储热</span><b><span data-num="benefits.btesSaveMWh">79</span> MWh</b></li>
+              <li class="sum"><span>全系统合计</span><b><span data-num="benefits.totalSaveMWh">2,689</span> MWh · 约 <span data-num="benefits.totalSaveWan">196</span> 万元</b></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bn-notes">
+          <div><h3>怎么算的</h3><p>算力 <b data-num="assumptions.itKW">700</b> kW × 负载 75% × 8760 小时。传统机房 PUE <span data-num="benefits.assumptions.baselinePue" data-dec="2">1.35</span>；液冷舱只多 <span data-num="benefits.assumptions.auxFraction" data-dec="2">0.05</span> 的循环泵和干冷器用电。楼里同样的热，传统做法用热泵供，COP <span data-num="benefits.assumptions.heatCop">3</span>。既有算力接入要用热泵提温，只算差额。</p></div>
+          <div><h3>没算进去的</h3><p>GPU 采购、站房建设、运维和折旧；热水从预热温度升到 60℃ 的那一段（两边一样）；用热缺口由学校既有热源补的部分（两边一样）；储热循环泵用电；碳排放。省下的是运行电费，不等于净利润。</p></div>
+          <div><h3>自己换参数算</h3><p>想换 GPU 型号、卡数、温室面积，进沙盘的「收益对照」页自己算：同电费产出、同服务省电、温室产出三种口径。</p><a class="btn btn-ghost" href="/index.html">进入沙盘 →</a></div>
+        </div>
+      </section>
+
+      <section class="sources" id="sources" aria-labelledby="sources-title">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span>数据来源 · 假设 · 待核实</p>
+          <h2 id="sources-title">每个数字从哪来</h2>
+          <p class="lead">空间数据来自开放地图，规模和收益是透明的情景测算，代码里都能找到；标了“待核实”的需要学校后勤、信息化办公室的数据来校准。</p>
+        </header>
+        <div class="src-grid">
+          <article class="src-card">
+            <h3>空间底图</h3>
+            <p>建筑、道路、水系、运动场轮廓：OpenStreetMap，经 Geofabrik 上海提取（2026-11-17 快照），ODbL 1.0，© OpenStreetMap contributors。150 栋建筑里只有 5 栋有实测高度，其余按楼层或类型估算。</p>
+            <ul class="links">
+              <li><a href="https://download.geofabrik.de/asia/china/shanghai.html" target="_blank" rel="noopener">Geofabrik · 上海提取</a></li>
+              <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 版权与许可</a></li>
+            </ul>
+          </article>
+          <article class="src-card">
+            <h3>公开报道（算力情景）</h3>
+            <p>海光 × 同济 AI4E 千卡工科智算集群 2026 年 6 月启动，报道只说“在沪”，没写在哪个校区，所以只进测算情景，不上图。</p>
+            <ul class="links">
+              <li><a href="https://finance.eastmoney.com/a/202606273785421822.html" target="_blank" rel="noopener">东方财富 · 首个国产千卡级工科智算集群在沪启动</a></li>
+              <li><a href="https://stock.10jqka.com.cn/20260628/c677771864.shtml" target="_blank" rel="noopener">同花顺 · 海光信息携手同济大学</a></li>
+              <li><a href="https://www.cnfin.com/gs-lb/detail/20260625/4431839_1.html" target="_blank" rel="noopener">中国金融信息网 · 2026-06-25</a></li>
+              <li><a href="https://www.stdaily.com/web/gdxw/2026-04/01/content_496481.html" target="_blank" rel="noopener">科技日报 · 2026-04-01</a></li>
+              <li><a href="https://jiading.tongji.edu.cn/5916/list.htm" target="_blank" rel="noopener">同济大学嘉定校区</a></li>
+            </ul>
+          </article>
+          <article class="src-card">
+            <h3>硬件规格（沙盘用）</h3>
+            <p>沙盘里 A100、L40S、H100 的功耗和算力取自厂家公开规格；理论峰值不是任务实测吞吐。</p>
+            <ul class="links">
+              <li><a href="https://www.nvidia.com/en-us/data-center/a100/" target="_blank" rel="noopener">NVIDIA A100</a></li>
+              <li><a href="https://www.nvidia.com/en-us/data-center/l40s/" target="_blank" rel="noopener">NVIDIA L40S</a></li>
+              <li><a href="https://resources.nvidia.com/en-us-hopper-architecture" target="_blank" rel="noopener">NVIDIA H100（Hopper）</a></li>
+            </ul>
+          </article>
+          <article class="src-card wide">
+            <h3>测算假设 <small>全部是情景，可在代码里改</small></h3>
+            <table class="assume-table">
+              <tbody>
+                <tr><th>新建算力</th><td><b data-num="assumptions.itKW">700</b> kW（A 350 · B 200 · C 150），负载 75%，回收率 90%，辅助耗电 5%</td><td><i class="cand">按夏季学期基础用热定规模</i></td></tr>
+                <tr><th>管网</th><td>供水 45℃ / 回水 25℃，管损按沿路距离计，管网总长约 <span data-num="assumptions.mainLengthM">8,569</span> m</td><td><i class="cand">路由待现场核实</i></td></tr>
+                <tr><th>宿舍热水</th><td>人均 12 m²、每人每天 40 L；约 <span data-num="assumptions.persons">21,168</span> 人</td><td><i class="cand">待后勤数据</i></td></tr>
+                <tr><th>食堂 · 泳池 · 教学楼</th><td>食堂每天 3000 份；泳池 1250 m²；教学楼 1.2 W/m²K、每天 10 小时采暖</td><td><i class="cand">待后勤数据</i></td></tr>
+                <tr><th>寒暑假</th><td>在校率 15%</td><td><i class="cand">待后勤数据</i></td></tr>
+                <tr><th>既有算力 D、E</th><td>济事楼、智信馆各约 150 kW，热泵 COP 4，只在缺热时计入</td><td><i class="cand">待信息化办公室核实</i></td></tr>
+                <tr><th>跨季节储热</th><td><span data-num="system.holes">198</span> 孔 × 100 m，每米 40 W 充热，跨季回收 55%</td><td><i class="cand">需地勘和热响应试验</i></td></tr>
+                <tr><th>收益对照</th><td>传统机房 PUE 1.35，供热 COP 3，电价 0.73 元/kWh（平均）</td><td><i class="cand">可按学校电价改</i></td></tr>
+                <tr><th>海光集群</th><td>约 500 kW，只作情景</td><td><i class="cand">位置未公开</i></td></tr>
+              </tbody>
+            </table>
+            <p class="code">代码：<code>src/cascade.js</code>（campusPlan · campusSystem · campusBenefits）、<code>src/comparison.js</code>、<code>scripts/build_principle_numbers.mjs</code> → <code>public/assets/principle/cascade.json</code></p>
+          </article>
+          <article class="src-card half">
+            <h3>模型与渲染</h3>
+            <p>3D 场景：OSM 轮廓在 Blender 里建白膜，能源站和配套设施按真实构造逐件建模，导出给网页用 Three.js 实时显示；面板配图用 Blender Cycles 渲染。能源站设备做了 1.25–1.8 倍夸张放大，管线全部直埋，地面只画示踪。</p>
+          </article>
+          <article class="src-card half">
+            <h3>待核实清单</h3>
+            <ul class="todo">
+              <li>三座站的选址、电源点和 10 kV 容量</li>
+              <li>环线和支线的实际路由、与既有管线的冲突</li>
+              <li>济事楼、智信馆机房的规模和冷却方式</li>
+              <li>学校既有锅炉房 / 热源的位置</li>
+              <li>宿舍人数、用水量、食堂份数、电价</li>
+              <li>运动场下钻孔储热的地质条件</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-inner">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <p><b>工博热芯</b> · 同济大学嘉定校区 GPU 余热回收情景。数字为情景测算，不是实测；地图 © OpenStreetMap contributors。</p>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </footer>
+
+
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+/tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hero/hero.py:68: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hero/hero.py:388: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('w'); world.use_nodes = True
+08:45.756  render           | Saved: '/tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hero/out/hero.png'
+GPU 不可用，使用 CPU： bpy_struct: item.attr = val: enum "METAL" not found in ('NONE', 'CUDA', 'OPTIX', 'HIP', 'ONEAPI')
+已输出： /tmp/claude-1000/-home-pac-computers-yimin-mac-mini----/e56cbcc0-d877-49ef-a4a0-1c571506cf7d/scratchpad/hero/out/hero.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
